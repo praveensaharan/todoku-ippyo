@@ -1,0 +1,13 @@
+group,pop75,nolicence_est,note
+all 75+,45820,25746,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+election day > 20 min,15390,8648,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+election day > 45 min,1597,897,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+early voting > 20 min,34287,19266,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+early voting > 45 min,10890,6119,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+"early voting > 45 min, outside 市街化区域",7790,4377,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+after plan 'time': early voting > 45 min,8966,5038,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+"after plan 'time': early voting > 45 min, outside 市街化区域",6809,3826,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+after plan 'reach': early voting > 45 min,10006,5622,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+"after plan 'reach': early voting > 45 min, outside 市街化区域",7606,4274,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+after plan 'rural': early voting > 45 min,9078,5101,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"
+"after plan 'rural': early voting > 45 min, outside 市街化区域",5978,3359,"nolicence_est = pop75 x 0.562 (Aichi 75+ without a licence, 推計; config/licence_aichi.md)"

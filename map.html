@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp; connect-src 'self' https://msearch.gsi.go.jp https://cyberjapandata.gsi.go.jp; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>とどく一票 地図</title>
+<meta name="description" content="車のない75歳以上の人が投票所まで何分かかるかを地図で示し、移動期日前投票所の停車地と時間割を提案します（豊田市、GTFS とオープンデータ）／How far the polls are for Toyota residents aged 75+ without a car, and where a mobile polling station should stop.">
+<link rel="alternate" hreflang="ja" href="map.html">
+<link rel="alternate" hreflang="en" href="map.html?lang=en">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Chivo+Mono:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<noscript><p class="nojs">この地図の表示には JavaScript が必要です。集計結果は <a href="download/access_by_district.csv">投票区別の CSV</a> と <a href="download/mobile_plan_rural.csv">移動期日前投票所の案（CSV）</a> で見られます。</p></noscript>
+<div id="app">
+  <aside>
+    <div class="top">
+      <a class="home" id="home" href="./" data-t="home">とどく一票</a>
+      <a class="lang" id="lang" href="?lang=en" hreflang="en">English</a>
+    </div>
+    <p class="sub" data-t="tagline">車のない75歳以上の人は、投票所まで何分かかるか。豊田市の地図と、移動期日前投票所の案。</p>
+    <p class="official" data-t="official">市の公式情報ではありません。投票所と日時は、選挙ごとに市選挙管理委員会のお知らせで確かめてください。</p>
+
+    <h2 data-t="checkHead">住所で調べる</h2>
+    <form class="search" id="search">
+      <input type="search" id="q" autocomplete="street-address">
+      <button type="submit" class="primary" data-t="checkBtn">調べる</button>
+    </form>
+    <p class="hint" data-t="clickHint">地図をクリックしても調べられます。入力した住所は国土地理院の住所検索に送られ、このサイトには残りません。</p>
+    <div id="result" aria-live="polite"></div>
+
+    <h2 data-t="viewHead">地図に出すもの</h2>
+    <div class="seg" role="radiogroup" id="view">
+      <label><input type="radio" name="view" value="day"><span data-t="vDay">投票日（日曜）</span></label>
+      <label><input type="radio" name="view" value="early" checked><span data-t="vEarly">期日前投票</span></label>
+      <label><input type="radio" name="view" value="after"><span data-t="vAfter">移動投票所あり</span></label>
+    </div>
+    <p class="hint" id="viewNote"></p>
+    <div class="legend" id="legend"></div>
+    <label class="tg"><input type="checkbox" id="over"> <span data-t="over">20分を超える所だけ表示</span></label>
+    <div class="keys">
+      <span><svg class="key" viewBox="0 0 20 20" aria-hidden="true"><circle class="site" cx="10" cy="10" r="5.5"/></svg><span data-t="kSite">期日前投票所</span></span>
+      <span><svg class="key" viewBox="0 0 20 20" aria-hidden="true"><circle class="station" cx="10" cy="10" r="4.5"/></svg><span data-t="kStation">投票日の投票所</span></span>
+      <span><svg class="key" viewBox="0 0 20 20" aria-hidden="true"><rect class="stop" x="2" y="2" width="16" height="16"/><text x="10" y="13.5" text-anchor="middle">1</text></svg><span data-t="kStop">移動投票所の停車地（案）</span></span>
+    </div>
+
+    <h2 data-t="numHead">数字で見る</h2>
+    <div class="stats" id="stats"></div>
+
+    <h2 data-t="planHead">移動期日前投票所の案</h2>
+    <p class="hint first" data-t="planIntro">投票箱を積んだ車が、3日間で12か所を回ります。停車地は既存の投票所（集会所や学校）なので、そのまま告示に書けます。</p>
+    <label class="field-label" for="plan" data-t="planPick">重視すること</label>
+    <select id="plan">
+      <option value="rural" data-t="pRural">市街化区域の外（集落や山間部）</option>
+      <option value="time" data-t="pTime">短くなる時間の合計</option>
+      <option value="reach" data-t="pReach">徒歩15分で届く人数</option>
+    </select>
+    <p class="hint" id="planDesc"></p>
+    <table class="compare" id="compare"></table>
+    <table class="stops"><thead><tr><th></th><th data-t="thWhen">日時と場所</th><th class="n" data-t="thServed">届く人数</th></tr></thead><tbody id="stops"></tbody></table>
+    <details id="noticeBox">
+      <summary data-t="noticeHead">告示・お知らせの文案（やさしい日本語）</summary>
+      <pre class="notice" id="notice"></pre>
+      <div class="row"><button type="button" id="copy" data-t="copy">文案をコピー</button><span class="hint" id="copied" aria-live="polite"></span></div>
+    </details>
+
+    <details>
+      <summary data-t="methodHead">データと方法</summary>
+      <div class="body" id="method"></div>
+    </details>
+    <p class="foot" id="foot"></p>
+  </aside>
+  <div id="map" role="region" aria-label="地図"></div>
+</div>
+<script src="map.js"></script>
+</body>
+</html>

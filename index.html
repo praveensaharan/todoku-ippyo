@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja" data-root="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>とどく一票</title>
+<meta name="description" content="車のない75歳以上の人が、投票所まで何分かかるか。豊田市全域の地図と、移動期日前投票所の停車地・時間割の案（アーバンデータチャレンジ2026 応募作品305）。">
+<link rel="alternate" hreflang="ja" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Chivo+Mono:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="./">とどく一票</a>
+    <div class="nav-links">
+      <a href="en/" hreflang="en" lang="en">English</a>
+      <a class="btn" href="map.html">地図で調べる</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="container grid">
+      <div class="hero-text">
+        <h1 id="h1">車なしで、<wbr>投票所まで何分。</h1>
+        <p class="lead">車のない75歳以上の人の道のりを、豊田市の全域で測りました。</p>
+        <form action="map.html" method="get" role="search">
+          <label class="visually-hidden" for="q1">住所</label>
+          <div class="field">
+            <input id="q1" name="q" type="search" placeholder="住所（例：豊田市足助町）" autocomplete="street-address" required>
+            <button class="btn btn--primary" type="submit">調べる</button>
+          </div>
+          <p class="field-note">住所は国土地理院の住所検索に送られ、このサイトには残りません。</p>
+        </form>
+      </div>
+      <aside class="sign" aria-label="期日前投票所まで20分を超える75歳以上">
+        <b>34<span class="sep">,</span>287<small>人</small></b>
+        <p>車がなければ、期日前投票所まで20分を超える75歳以上。豊田市の75歳以上の75%です。</p>
+        <p class="src">2020年国勢調査と、2026年12月のバス・鉄道のダイヤから計算</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bento-wrap" aria-label="地図とお知らせの案">
+    <div class="container bento">
+      <figure class="tile t-lead">
+        <div class="shot" data-slot="app" data-kind="product"><img src="img/map-early.webp" width="2000" height="1480" alt="とどく一票の地図。豊田市を250 mの区画に分け、期日前投票所までの分数で塗り分けている。番号つきの四角が移動投票所の停車地12か所。" loading="eager"></div>
+        <figcaption>期日前投票所までの分数。濃いほど遠い。</figcaption>
+      </figure>
+      <figure class="tile t-phone">
+        <div class="shot" data-slot="phone" data-kind="product"><img src="img/phone.webp" width="780" height="1688" alt="スマートフォンで開いた地図。上に地図、下に説明と住所検索。" loading="lazy"></div>
+        <figcaption>スマートフォンでも、ログインなしで。</figcaption>
+      </figure>
+      <div class="tile t-fig">
+        <div>
+          <b>45<span class="sep">,</span>820<small>人</small></b>
+          <p>豊田市の75歳以上（2020年国勢調査）</p>
+        </div>
+        <p class="est">うち免許のない人は約25,700人。愛知県の保有率から求めた推計です。</p>
+      </div>
+      <div class="tile t-notice">
+        <p class="t-title">移動期日前投票所のお知らせ（案）1日目</p>
+        <ol>
+          <li><b>9:30〜11:00</b><span>宮口一色区民会館</span></li>
+          <li><b>11:30〜13:00</b><span>豊田市西部コミュニティセンター</span></li>
+          <li><b>14:00〜15:30</b><span>堤町区民会館</span></li>
+          <li><b>16:00〜17:30</b><span>駒場小学校</span></li>
+        </ol>
+        <p class="tail">停車地は既存の投票所なので、文案はそのまま告示に使えます。全12か所は地図で。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="views" aria-labelledby="h-views">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="h-views">同じ地図、<wbr>三つの日。</h2>
+        <p class="lead">投票日は近く、期日前は遠い。移動投票所が、遠い集落に近づきます。</p>
+      </div>
+      <div data-switch>
+        <div class="seg" role="tablist" aria-label="地図の表示">
+          <button role="tab" id="t-day" aria-controls="p-day" aria-selected="false" type="button">投票日（日曜）</button>
+          <button role="tab" id="t-early" aria-controls="p-early" aria-selected="true" type="button">期日前投票</button>
+          <button role="tab" id="t-after" aria-controls="p-after" aria-selected="false" type="button">移動投票所あり</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p-day" aria-labelledby="t-day">
+          <figure data-slot="view-day" data-kind="product"><img src="img/view-day.webp" width="2000" height="1800" alt="投票日の地図。投票所が近く、ほとんどの区画が薄い色。" loading="lazy"></figure>
+          <div class="say">
+            <h3>投票日（日曜）</h3>
+            <b>15<span class="sep">,</span>390<small>人</small></b>
+            <p>車なしで、自分の投票所か共通投票所まで20分を超える75歳以上。投票所は近くても、日曜はバスが少ない。</p>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-early" aria-labelledby="t-early">
+          <figure data-slot="view-early" data-kind="product"><img src="img/view-early.webp" width="2000" height="1800" alt="期日前投票の地図。市の南西部と山間部が濃い色。" loading="lazy"></figure>
+          <div class="say">
+            <h3>期日前投票</h3>
+            <b>34<span class="sep">,</span>287<small>人</small></b>
+            <p>車なしで、いちばん早く着ける期日前投票所まで20分を超える75歳以上。期日前投票所は市内に13か所です。</p>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-after" aria-labelledby="t-after">
+          <figure data-slot="view-after" data-kind="product"><img src="img/view-after.webp" width="2000" height="1800" alt="移動投票所の案を入れた地図。番号つきの停車地の周りが薄くなっている。" loading="lazy"></figure>
+          <div class="say">
+            <h3>移動投票所あり</h3>
+            <b>9<span class="sep">,</span>078<small>人</small></b>
+            <p>期日前投票所まで45分を超える75歳以上。今の10,890人から減ります。車が3日で12か所を回る案です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="h-board">
+    <div class="container">
+      <div class="head-split">
+        <div>
+          <span class="figure">27<span class="sep">/</span>31</span>
+          <h2 id="h-board">日曜日、<wbr>地域バスは止まる。</h2>
+        </div>
+        <p class="lead">投票日は日曜日。豊田市の地域バス31路線のうち、日曜に走るのは4路線だけです。</p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>地域バス</th><th class="n">路線</th><th>日曜（投票日）</th></tr></thead>
+          <tbody>
+            <tr><td class="name">高岡ふれあいバス</td><td class="n">2</td><td><span class="state on">運行</span></td></tr>
+            <tr><td class="name">藤岡地域ふじバス<small>三箇線と西市野々線だけ</small></td><td class="n">3</td><td><span class="state on">2路線</span></td></tr>
+            <tr><td class="name">保見地域バス</td><td class="n">3</td><td><span class="state off">運休</span></td></tr>
+            <tr><td class="name">石野地域バス</td><td class="n">4</td><td><span class="state off">運休</span></td></tr>
+            <tr><td class="name">稲武地域どんぐりバス</td><td class="n">2</td><td><span class="state off">運休</span></td></tr>
+            <tr><td class="name">旭コッキーバス</td><td class="n">4</td><td><span class="state off">運休</span></td></tr>
+            <tr><td class="name">足助地域あいま〜る</td><td class="n">13</td><td><span class="state off">運休</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">豊田市の GTFS（2026年12月6日、日曜）。平日は31路線すべてが走ります。とよたおいでんバス13路線は日曜も走ります。</p>
+    </div>
+  </section>
+
+  <section class="compare" aria-labelledby="h-compare">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="h-compare">停める場所で、<wbr>届く人が変わる。</h2>
+        <p class="lead">停車地の選び方を三通り比べました。灰色の帯が今、濃い帯が案の後です。</p>
+      </div>
+      <ul class="rows">
+        <li>
+          <div class="label"><h3>市街化区域の外を優先</h3><p>集落と山間部に住む人の時間を最も短くする。お知らせの文案はこの案です。</p></div>
+          <div class="bars">
+            <div class="bar"><span class="k">全体</span><span class="track"><span class="fill w83"></span></span><span class="v">9,078</span></div>
+            <div class="bar rural"><span class="k">区域の外</span><span class="track"><span class="fill w77"></span></span><span class="v">5,978</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="label"><h3>短くなる時間の合計</h3><p>全員の短くなる時間（人×分）を最も大きくする。遠い所から選ばれます。</p></div>
+          <div class="bars">
+            <div class="bar"><span class="k">全体</span><span class="track"><span class="fill w82"></span></span><span class="v">8,966</span></div>
+            <div class="bar rural"><span class="k">区域の外</span><span class="track"><span class="fill w87"></span></span><span class="v">6,809</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="label"><h3>徒歩15分で届く人数</h3><p>停車地まで歩いて15分以内になる人を最も多くする。</p></div>
+          <div class="bars">
+            <div class="bar"><span class="k">全体</span><span class="track"><span class="fill w92"></span></span><span class="v">10,006</span></div>
+            <div class="bar rural"><span class="k">区域の外</span><span class="track"><span class="fill w98"></span></span><span class="v">7,606</span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="note">数字は期日前投票所まで45分を超える75歳以上。今は全体で10,890人、市街化区域の外で7,790人です。</p>
+    </div>
+  </section>
+
+  <section class="needs" aria-labelledby="h-needs">
+    <div class="container grid">
+      <div class="head-col">
+        <h2 id="h-needs">GTFSと投票所の一覧があれば、<wbr>どの市でも。</h2>
+      </div>
+      <dl>
+        <div><dt>使う人</dt><dd>選挙管理委員会は停車地と文案を、住民や家族は家からの時間を見られます。ブラウザだけで、ログインはいりません。</dd></div>
+        <div><dt>データ</dt><dd>豊田市の GTFS、投票所と投票区の一覧（BODIK）、国勢調査の250 mメッシュ、鉄道駅、警察庁の免許統計。</dd></div>
+        <div><dt>限界</dt><dd>鉄道は近似のダイヤ、名鉄バスは未収録、免許の数は県の値からの推計。市の公式情報ではありません。</dd></div>
+        <div><dt>ダウンロード</dt><dd><a href="download/access_by_district.csv">投票区別の集計</a>、<a href="download/mobile_plan_rural.csv">移動投票所の案</a>、<a href="download/licence_estimate.csv">免許の推計</a>、<a href="download/bus_sunday.csv">日曜のバス</a>（CSV）</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="h-close">
+    <div class="container grid">
+      <div class="text">
+        <h2 id="h-close">あなたの住所で、<wbr>確かめる。</h2>
+        <p class="lead">投票所、期日前投票所、移動投票所の時刻まで出ます。</p>
+        <form action="map.html" method="get" role="search">
+          <label class="visually-hidden" for="q2">住所</label>
+          <div class="field">
+            <input id="q2" name="q" type="search" placeholder="住所（例：豊田市宮口町）" autocomplete="street-address" required>
+            <button class="btn" type="submit">調べる</button>
+          </div>
+        </form>
+        <div class="links"><a href="map.html">地図をひらく</a><a href="map.html?view=after">移動投票所の案を見る</a></div>
+      </div>
+      <figure data-slot="addr" data-kind="product"><img src="img/app-addr.webp" width="2880" height="1800" alt="宮口町を調べた画面。投票日は徒歩5分、期日前投票所は77分、移動投票所の1日目の停車地なら徒歩5分。" loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container grid">
+    <div class="about">
+      <a class="wordmark" href="./">とどく一票</a>
+      <p>車のない75歳以上の人と、投票所までの時間。アーバンデータチャレンジ2026 応募作品305。</p>
+    </div>
+    <nav aria-labelledby="f-map"><h2 id="f-map">地図</h2><ul>
+      <li><a href="map.html?view=day">投票日（日曜）</a></li><li><a href="map.html?view=early">期日前投票</a></li><li><a href="map.html?view=after">移動投票所あり</a></li></ul></nav>
+    <nav aria-labelledby="f-data"><h2 id="f-data">データ</h2><ul>
+      <li><a href="download/access_by_district.csv">投票区別の集計</a></li><li><a href="download/mobile_plan_time.csv">案（時間の合計）</a></li><li><a href="download/mobile_plan_reach.csv">案（届く人数）</a></li></ul></nav>
+    <nav aria-labelledby="f-site"><h2 id="f-site">このサイト</h2><ul>
+      <li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="https://github.com/praveensaharan/todoku-ippyo">GitHub</a></li></ul></nav>
+    <p class="legal">市の公式情報ではありません。地図は国土地理院の地理院タイル。データはそれぞれの出典のライセンスに従い、コードは MIT License です。</p>
+  </div>
+</footer>
+</body>
+</html>

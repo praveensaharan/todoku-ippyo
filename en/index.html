@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Votes Within Reach</title>
+<meta name="description" content="How long residents of Toyota City aged 75+ without a car take to reach their polling station, mapped city-wide, with a stop plan and timetable for a mobile early-voting station (Urban Data Challenge 2026, entry 305).">
+<link rel="alternate" hreflang="ja" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=Chivo+Mono:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="./">Votes Within Reach</a>
+    <div class="nav-links">
+      <a href="../" hreflang="ja" lang="ja">日本語</a>
+      <a class="btn" href="../map.html?lang=en">Map</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="container grid">
+      <div class="hero-text">
+        <h1 id="h1">Minutes to the polls.</h1>
+        <p class="lead">Toyota residents over 75 without a car, timed on foot and bus.</p>
+        <form action="../map.html" method="get" role="search">
+          <input type="hidden" name="lang" value="en">
+          <label class="visually-hidden" for="q1">Address</label>
+          <div class="field">
+            <input id="q1" name="q" type="search" placeholder="e.g. 豊田市足助町" autocomplete="street-address" required>
+            <button class="btn btn--primary" type="submit">Check</button>
+          </div>
+          <p class="field-note">The address goes to the GSI address search and is not kept by this site.</p>
+        </form>
+      </div>
+      <aside class="sign" aria-label="Residents aged 75+ over 20 minutes from early voting">
+        <b>34<span class="sep">,</span>287</b>
+        <p>people aged 75+ would be over 20 minutes from early voting without a car: 75% of the city’s over-75s.</p>
+        <p class="src">From the 2020 census and the December 2026 bus and rail timetables</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bento-wrap" aria-label="The map and the notice draft">
+    <div class="container bento">
+      <figure class="tile t-lead">
+        <div class="shot" data-slot="app" data-kind="product"><img src="../img/map-early.webp" width="2000" height="1480" alt="The Votes Within Reach map: Toyota City in 250 m cells, shaded by minutes to the nearest early-voting site, with the twelve numbered mobile-station stops." loading="eager"></div>
+        <figcaption>Minutes to early voting. Darker is farther.</figcaption>
+      </figure>
+      <figure class="tile t-phone">
+        <div class="shot" data-slot="phone" data-kind="product"><img src="../img/phone-en.webp" width="780" height="1688" alt="The map on a phone: the map above, the explanation and the address search below." loading="lazy"></div>
+        <figcaption>On a phone too, with no login.</figcaption>
+      </figure>
+      <div class="tile t-fig">
+        <div>
+          <b>45<span class="sep">,</span>820</b>
+          <p>residents aged 75+ in Toyota City (2020 census)</p>
+        </div>
+        <p class="est">About 25,700 hold no licence (estimate, Aichi rate).</p>
+      </div>
+      <div class="tile t-notice" lang="ja">
+        <p class="t-title">移動期日前投票所のお知らせ（案）1日目</p>
+        <ol>
+          <li><b>9:30〜11:00</b><span>宮口一色区民会館</span></li>
+          <li><b>11:30〜13:00</b><span>豊田市西部コミュニティセンター</span></li>
+          <li><b>14:00〜15:30</b><span>堤町区民会館</span></li>
+          <li><b>16:00〜17:30</b><span>駒場小学校</span></li>
+        </ol>
+        <p class="tail" lang="en">Day 1 of the draft notice. Every stop is an existing polling place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="views" aria-labelledby="h-views">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="h-views">One map, three days.</h2>
+        <p class="lead">Election day is close. Early voting is far. A mobile station closes the gap.</p>
+      </div>
+      <div data-switch>
+        <div class="seg" role="tablist" aria-label="Map view">
+          <button role="tab" id="t-day" aria-controls="p-day" aria-selected="false" type="button">Election day (Sun)</button>
+          <button role="tab" id="t-early" aria-controls="p-early" aria-selected="true" type="button">Early voting</button>
+          <button role="tab" id="t-after" aria-controls="p-after" aria-selected="false" type="button">With mobile stops</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p-day" aria-labelledby="t-day">
+          <figure data-slot="view-day" data-kind="product"><img src="../img/view-day.webp" width="2000" height="1800" alt="Election-day map: stations are close, so most cells are pale." loading="lazy"></figure>
+          <div class="say">
+            <h3>Election day (Sun)</h3>
+            <b>15<span class="sep">,</span>390</b>
+            <p>aged 75+ would be over 20 minutes from a polling station without a car. Few buses run on Sunday.</p>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-early" aria-labelledby="t-early">
+          <figure data-slot="view-early" data-kind="product"><img src="../img/view-early.webp" width="2000" height="1800" alt="Early-voting map: the south-west and the hills are dark." loading="lazy"></figure>
+          <div class="say">
+            <h3>Early voting</h3>
+            <b>34<span class="sep">,</span>287</b>
+            <p>aged 75+ would be over 20 minutes from the quickest early-voting site without a car. The city has 13.</p>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-after" aria-labelledby="t-after">
+          <figure data-slot="view-after" data-kind="product"><img src="../img/view-after.webp" width="2000" height="1800" alt="Map with the mobile-station plan: cells around the numbered stops turn pale." loading="lazy"></figure>
+          <div class="say">
+            <h3>With mobile stops</h3>
+            <b>9<span class="sep">,</span>078</b>
+            <p>aged 75+ over 45 minutes from early voting, down from 10,890: 12 stops in 3 days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="h-board">
+    <div class="container">
+      <div class="head-split">
+        <div>
+          <span class="figure">27<span class="sep">/</span>31</span>
+          <h2 id="h-board">On Sunday, the local buses stop.</h2>
+        </div>
+        <p class="lead">Election day is a Sunday, and only 4 of 31 local routes run.</p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Local bus</th><th class="n">Routes</th><th>Sunday (election day)</th></tr></thead>
+          <tbody>
+            <tr><td class="name">Takaoka Fureai Bus</td><td class="n">2</td><td><span class="state on">Runs</span></td></tr>
+            <tr><td class="name">Fujioka Fuji Bus<small>Sanga and Nishi-ichinono lines only</small></td><td class="n">3</td><td><span class="state on">2 routes</span></td></tr>
+            <tr><td class="name">Homi local bus</td><td class="n">3</td><td><span class="state off">No service</span></td></tr>
+            <tr><td class="name">Ishino local bus</td><td class="n">4</td><td><span class="state off">No service</span></td></tr>
+            <tr><td class="name">Inabu Donguri Bus</td><td class="n">2</td><td><span class="state off">No service</span></td></tr>
+            <tr><td class="name">Asahi Kokki Bus</td><td class="n">4</td><td><span class="state off">No service</span></td></tr>
+            <tr><td class="name">Asuke Aimaru</td><td class="n">13</td><td><span class="state off">No service</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Toyota GTFS, Sunday 6 Dec 2026. All 31 run on weekdays; the 13 Oiden trunk routes run on Sunday too.</p>
+    </div>
+  </section>
+
+  <section class="compare" aria-labelledby="h-compare">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="h-compare">Where it stops decides who it reaches.</h2>
+        <p class="lead">Three ways to pick stops. Grey is today; dark is with the plan.</p>
+      </div>
+      <ul class="rows">
+        <li>
+          <div class="label"><h3>Rural residents first</h3><p>Hamlets and hills. The notice uses it.</p></div>
+          <div class="bars">
+            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w83"></span></span><span class="v">9,078</span></div>
+            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w77"></span></span><span class="v">5,978</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="label"><h3>Total minutes saved</h3><p>Person-minutes, everyone counted.</p></div>
+          <div class="bars">
+            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w82"></span></span><span class="v">8,966</span></div>
+            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w87"></span></span><span class="v">6,809</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="label"><h3>Most people in reach</h3><p>Within a 15-minute walk of a stop.</p></div>
+          <div class="bars">
+            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w92"></span></span><span class="v">10,006</span></div>
+            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w98"></span></span><span class="v">7,606</span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="note">Aged 75+ over 45 minutes from early voting. Today: 10,890 in all, 7,790 rural.</p>
+    </div>
+  </section>
+
+  <section class="needs" aria-labelledby="h-needs">
+    <div class="container grid">
+      <div class="head-col">
+        <h2 id="h-needs">Any city with GTFS and a polling-place list.</h2>
+      </div>
+      <dl>
+        <div><dt>Who uses it</dt><dd>The election board, for stops and notice text; families, for the time from home. No login.</dd></div>
+        <div><dt>Data</dt><dd>Toyota GTFS, polling places (BODIK), the 250 m census mesh, rail stations, licence statistics.</dd></div>
+        <div><dt>Limits</dt><dd>Approximate rail timetable, no Meitetsu buses, licence counts estimated. Not official.</dd></div>
+        <div><dt>Downloads</dt><dd><a href="../download/access_by_district.csv">by district</a>, <a href="../download/mobile_plan_rural.csv">the plan</a>, <a href="../download/licence_estimate.csv">licence estimate</a>, <a href="../download/bus_sunday.csv">Sunday buses</a> (CSV)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="h-close">
+    <div class="container grid">
+      <div class="text">
+        <h2 id="h-close">Check your own address.</h2>
+        <p class="lead">Your station, the nearest early-voting site and the mobile stop’s time.</p>
+        <form action="../map.html" method="get" role="search">
+          <input type="hidden" name="lang" value="en">
+          <label class="visually-hidden" for="q2">Address</label>
+          <div class="field">
+            <input id="q2" name="q" type="search" placeholder="e.g. 豊田市宮口町" autocomplete="street-address" required>
+            <button class="btn" type="submit">Check</button>
+          </div>
+        </form>
+        <div class="links"><a href="../map.html?lang=en">Open the map</a><a href="../map.html?lang=en&amp;view=after">See the mobile-station plan</a></div>
+      </div>
+      <figure data-slot="addr" data-kind="product"><img src="../img/app-addr-en.webp" width="2880" height="1800" alt="The result for Miyaguchi: 5 minutes' walk on election day, 77 minutes to early voting, and a mobile stop on day 1 five minutes away." loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container grid">
+    <div class="about">
+      <a class="wordmark" href="./">Votes Within Reach</a>
+      <p>Older residents without a car, and the minutes to the polls. Urban Data Challenge 2026, entry 305.</p>
+    </div>
+    <nav aria-labelledby="f-map"><h2 id="f-map">Map</h2><ul>
+      <li><a href="../map.html?lang=en&amp;view=day">Election day</a></li><li><a href="../map.html?lang=en&amp;view=early">Early voting</a></li><li><a href="../map.html?lang=en&amp;view=after">With mobile stops</a></li></ul></nav>
+    <nav aria-labelledby="f-data"><h2 id="f-data">Data</h2><ul>
+      <li><a href="../download/access_by_district.csv">By district</a></li><li><a href="../download/mobile_plan_time.csv">Plan: minutes</a></li><li><a href="../download/mobile_plan_reach.csv">Plan: reach</a></li></ul></nav>
+    <nav aria-labelledby="f-site"><h2 id="f-site">This site</h2><ul>
+      <li><a href="../" hreflang="ja" lang="ja">日本語</a></li><li><a href="https://github.com/praveensaharan/todoku-ippyo">GitHub</a></li></ul></nav>
+    <p class="legal">Not official city information. Map tiles by GSI Japan. Data are under their sources’ licences; the code is MIT licensed.</p>
+  </div>
+</footer>
+</body>
+</html>
