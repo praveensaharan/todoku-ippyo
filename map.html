@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp; connect-src 'self' https://msearch.gsi.go.jp https://cyberjapandata.gsi.go.jp; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://unpkg.com/maplibre-gl@4.7.1/; style-src 'self' https://unpkg.com/maplibre-gl@4.7.1/ https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://cyberjapandata.gsi.go.jp; connect-src 'self' https://msearch.gsi.go.jp https://cyberjapandata.gsi.go.jp; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>とどく一票 地図</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="車のない75歳以上の人が投票所まで何分かかるかを地図で示し、移動期日前投票所の停車地と時間割を提案します（豊田市、GTFS とオープンデータ）／How far the polls are for Toyota residents aged 75+ without a car, and where a mobile polling station should stop.">
 <link rel="alternate" hreflang="ja" href="map.html">
 <link rel="alternate" hreflang="en" href="map.html?lang=en">
@@ -21,6 +22,7 @@
 <div id="app">
   <aside>
     <div class="top">
+      <a class="home-logo" href="./" tabindex="-1" aria-hidden="true"><img class="logo" src="img/logo.svg" alt="" width="30" height="30"></a>
       <a class="home" id="home" href="./" data-t="home">とどく一票</a>
       <a class="lang" id="lang" href="?lang=en" hreflang="en">English</a>
     </div>
@@ -40,10 +42,17 @@
       <label><input type="radio" name="view" value="day"><span data-t="vDay">投票日（日曜）</span></label>
       <label><input type="radio" name="view" value="early" checked><span data-t="vEarly">期日前投票</span></label>
       <label><input type="radio" name="view" value="after"><span data-t="vAfter">移動投票所あり</span></label>
+      <label><input type="radio" name="view" value="sunbus"><span data-t="vSun">日曜もバスが走ったら</span></label>
     </div>
     <p class="hint" id="viewNote"></p>
     <div class="legend" id="legend"></div>
     <label class="tg"><input type="checkbox" id="over"> <span data-t="over">20分を超える所だけ表示</span></label>
+    <div class="year">
+      <label class="field-label" for="year"><span data-t="yearHead">いつの人口で見る</span>　<output id="yearOut" for="year">2020</output></label>
+      <input type="range" id="year" min="0" max="6" step="1" value="0">
+      <div class="ticks" aria-hidden="true"><span>2020</span><span>2025</span><span>2030</span><span>2035</span><span>2040</span><span>2045</span><span>2050</span></div>
+      <p class="hint" id="yearNote"></p>
+    </div>
     <div class="keys">
       <span><svg class="key" viewBox="0 0 20 20" aria-hidden="true"><circle class="site" cx="10" cy="10" r="5.5"/></svg><span data-t="kSite">期日前投票所</span></span>
       <span><svg class="key" viewBox="0 0 20 20" aria-hidden="true"><circle class="station" cx="10" cy="10" r="4.5"/></svg><span data-t="kStation">投票日の投票所</span></span>
@@ -64,6 +73,17 @@
     <p class="hint" id="planDesc"></p>
     <table class="compare" id="compare"></table>
     <table class="stops"><thead><tr><th></th><th data-t="thWhen">日時と場所</th><th class="n" data-t="thServed">届く人数</th></tr></thead><tbody id="stops"></tbody></table>
+    <h2 data-t="curveHead">移動投票所は、何か所あれば足りる？</h2>
+    <p class="hint first" data-t="curveIntro">停車地を1か所ずつ増やしたとき、期日前投票所まで45分を超える75歳以上が何人残るか。選んだ年の人口で計算します。</p>
+    <div id="curve" class="curve"></div>
+    <p class="hint" id="curveNote"></p>
+
+    <h2 data-t="closeHead">投票所をなくすと、だれが遠くなる？</h2>
+    <p class="hint first" data-t="closeIntro">投票所を統合・廃止したとき、その投票区の人はほかの投票所へ移ります。投票所を選ぶか、地図の投票所をクリックしてください。</p>
+    <label class="field-label" for="close" data-t="closePick">なくす投票所</label>
+    <select id="close"></select>
+    <div id="closeRes" aria-live="polite"></div>
+
     <details id="noticeBox">
       <summary data-t="noticeHead">告示・お知らせの文案（やさしい日本語）</summary>
       <pre class="notice" id="notice"></pre>

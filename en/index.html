@@ -6,7 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Votes Within Reach</title>
-<meta name="description" content="How long residents of Toyota City aged 75+ without a car take to reach their polling station, mapped city-wide, with a stop plan and timetable for a mobile early-voting station (Urban Data Challenge 2026, entry 305).">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="How long residents of Toyota City aged 75+ without a car take to reach their polling station, mapped city-wide, with a stop plan and timetable for a mobile early-voting station.">
 <link rel="alternate" hreflang="ja" href="../">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="wordmark" href="./">Votes Within Reach</a>
+    <a class="wordmark" href="./"><img class="logo" src="../img/logo.svg" alt="" width="28" height="28">Votes Within Reach</a>
     <div class="nav-links">
       <a href="../" hreflang="ja" lang="ja">日本語</a>
       <a class="btn" href="../map.html?lang=en">Map</a>
@@ -44,8 +45,8 @@
         </form>
       </div>
       <aside class="sign" aria-label="Residents aged 75+ over 20 minutes from early voting">
-        <b>34<span class="sep">,</span>287</b>
-        <p>people aged 75+ would be over 20 minutes from early voting without a car: 75% of the city’s over-75s.</p>
+        <b>33<span class="sep">,</span>302</b>
+        <p>people aged 75+ would be over 20 minutes from early voting without a car: 73% of the city’s over-75s.</p>
         <p class="src">From the 2020 census and the December 2026 bus and rail timetables</p>
       </aside>
     </div>
@@ -66,15 +67,15 @@
           <b>45<span class="sep">,</span>820</b>
           <p>residents aged 75+ in Toyota City (2020 census)</p>
         </div>
-        <p class="est">About 25,700 hold no licence (estimate, Aichi rate).</p>
+        <p class="est">About 25,100 hold no licence (estimate, Aichi rates by age).</p>
       </div>
       <div class="tile t-notice" lang="ja">
         <p class="t-title">移動期日前投票所のお知らせ（案）1日目</p>
         <ol>
-          <li><b>9:30〜11:00</b><span>宮口一色区民会館</span></li>
-          <li><b>11:30〜13:00</b><span>豊田市西部コミュニティセンター</span></li>
-          <li><b>14:00〜15:30</b><span>堤町区民会館</span></li>
-          <li><b>16:00〜17:30</b><span>駒場小学校</span></li>
+          <li><b>9:30〜11:00</b><span>駒場小学校</span></li>
+          <li><b>11:30〜13:00</b><span>高美町自治会館</span></li>
+          <li><b>14:00〜15:30</b><span>豊田市西部コミュニティセンター</span></li>
+          <li><b>16:00〜17:30</b><span>宮口一色区民会館</span></li>
         </ol>
         <p class="tail" lang="en">Day 1 of the draft notice. Every stop is an existing polling place.</p>
       </div>
@@ -97,7 +98,7 @@
           <figure data-slot="view-day" data-kind="product"><img src="../img/view-day.webp" width="2000" height="1800" alt="Election-day map: stations are close, so most cells are pale." loading="lazy"></figure>
           <div class="say">
             <h3>Election day (Sun)</h3>
-            <b>15<span class="sep">,</span>390</b>
+            <b>14<span class="sep">,</span>380</b>
             <p>aged 75+ would be over 20 minutes from a polling station without a car. Few buses run on Sunday.</p>
           </div>
         </div>
@@ -105,7 +106,7 @@
           <figure data-slot="view-early" data-kind="product"><img src="../img/view-early.webp" width="2000" height="1800" alt="Early-voting map: the south-west and the hills are dark." loading="lazy"></figure>
           <div class="say">
             <h3>Early voting</h3>
-            <b>34<span class="sep">,</span>287</b>
+            <b>33<span class="sep">,</span>302</b>
             <p>aged 75+ would be over 20 minutes from the quickest early-voting site without a car. The city has 13.</p>
           </div>
         </div>
@@ -113,8 +114,8 @@
           <figure data-slot="view-after" data-kind="product"><img src="../img/view-after.webp" width="2000" height="1800" alt="Map with the mobile-station plan: cells around the numbered stops turn pale." loading="lazy"></figure>
           <div class="say">
             <h3>With mobile stops</h3>
-            <b>9<span class="sep">,</span>078</b>
-            <p>aged 75+ over 45 minutes from early voting, down from 10,890: 12 stops in 3 days.</p>
+            <b>8<span class="sep">,</span>418</b>
+            <p>aged 75+ over 45 minutes from early voting, down from 10,001: 12 stops in 3 days.</p>
           </div>
         </div>
       </div>
@@ -144,7 +145,23 @@
           </tbody>
         </table>
       </div>
-      <p class="note">Toyota GTFS, Sunday 6 Dec 2026. All 31 run on weekdays; the 13 Oiden trunk routes run on Sunday too.</p>
+      <p class="note">Toyota GTFS, Sunday 6 Dec 2026. Even on weekdays only 14 to 18 of the 31 run on any one day (8 run every weekday); the 13 Oiden trunk routes run on Sunday too.</p>
+    </div>
+  </section>
+
+  <section class="answers" aria-labelledby="h-answers">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="h-answers">A route planner answers one trip. <wbr>This answers the city.</h2>
+        <p class="lead">A map app tells one person how to get somewhere once. Votes Within Reach tells the city who is cut off, how many, and what reduces it, with the same answer every time from the same open data.</p>
+      </div>
+      <ul class="cards">
+        <li class="card"><img class="card-img" src="../img/c-2050.webp" width="800" height="600" alt="Map for 2050: cells over 20 minutes from early voting spread across the west and the hills" loading="lazy"><span class="q">By 2050?</span><b>54,151</b><p>aged 75+ over 20 minutes from early voting, 1.6 times the 33,302 of 2020. The national 250 m population projections give every fifth year, 2025–2050.</p><a href="../map.html?lang=en&amp;year=2050">The 2050 map →</a></li>
+        <li class="card"><img class="card-img" src="../img/c-close.webp" width="800" height="600" alt="Map with the 根川小学校 station closed: its district, outlined, turns darker" loading="lazy"><span class="q">If a station closed?</span><b>486</b><p>aged 75+ newly over 20 minutes if the station at 根川小学校 were merged. Check any of the 126 stations before merging it.</p><a href="../map.html?lang=en&amp;close=9">Try a station →</a></li>
+        <li class="card"><img class="card-img" src="../img/c-sunbus.webp" width="800" height="600" alt="Election-day map with the community buses running on Sunday" loading="lazy"><span class="q">If Sunday buses ran?</span><b>−837</b><p>Running the 27 local routes that stop on Sundays on their weekday timetable cuts those over 20 minutes on election day from 14,380 to 13,543.</p><a href="../map.html?lang=en&amp;view=sunbus">The map with buses →</a></li>
+        <li class="card"><img class="card-img" src="../img/c-curve.webp" width="800" height="600" alt="Curve of mobile stops against people still over 45 minutes" loading="lazy"><span class="q">How many mobile stops?</span><b>6,542</b><p>remain over 45 minutes from early voting even with a stop at all 126 polling stations. Twelve stops take 10,001 down to 7,564; the rest need lifts or postal voting.</p><a href="../map.html?lang=en&amp;view=after">See the stops →</a></li>
+      </ul>
+      <p class="note">Every figure is rebuilt from open data by the Python in <a href="https://github.com/praveensaharan/todoku-ippyo/tree/main/pipeline">pipeline/</a>; the comparison with the first version is in <a href="https://github.com/praveensaharan/todoku-ippyo/blob/main/pipeline/VALIDATION.md">VALIDATION.md</a>. New GTFS, population or polling lists update it the same way.</p>
     </div>
   </section>
 
@@ -158,26 +175,26 @@
         <li>
           <div class="label"><h3>Rural residents first</h3><p>Hamlets and hills. The notice uses it.</p></div>
           <div class="bars">
-            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w83"></span></span><span class="v">9,078</span></div>
-            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w77"></span></span><span class="v">5,978</span></div>
+            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w84"></span></span><span class="v">8,418</span></div>
+            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w77"></span></span><span class="v">5,215</span></div>
           </div>
         </li>
         <li>
           <div class="label"><h3>Total minutes saved</h3><p>Person-minutes, everyone counted.</p></div>
           <div class="bars">
-            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w82"></span></span><span class="v">8,966</span></div>
-            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w87"></span></span><span class="v">6,809</span></div>
+            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w80"></span></span><span class="v">8,017</span></div>
+            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w87"></span></span><span class="v">5,915</span></div>
           </div>
         </li>
         <li>
           <div class="label"><h3>Most people in reach</h3><p>Within a 15-minute walk of a stop.</p></div>
           <div class="bars">
-            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w92"></span></span><span class="v">10,006</span></div>
-            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w98"></span></span><span class="v">7,606</span></div>
+            <div class="bar"><span class="k">All</span><span class="track"><span class="fill w94"></span></span><span class="v">9,445</span></div>
+            <div class="bar rural"><span class="k">Rural</span><span class="track"><span class="fill w99"></span></span><span class="v">6,697</span></div>
           </div>
         </li>
       </ul>
-      <p class="note">Aged 75+ over 45 minutes from early voting. Today: 10,890 in all, 7,790 rural.</p>
+      <p class="note">Aged 75+ over 45 minutes from early voting. Today: 10,001 in all, 6,768 rural.</p>
     </div>
   </section>
 
@@ -188,9 +205,9 @@
       </div>
       <dl>
         <div><dt>Who uses it</dt><dd>The election board, for stops and notice text; families, for the time from home. No login.</dd></div>
-        <div><dt>Data</dt><dd>Toyota GTFS, polling places (BODIK), the 250 m census mesh, rail stations, licence statistics.</dd></div>
+        <div><dt>Data</dt><dd>Toyota GTFS, polling places (BODIK), the 250 m census mesh and population projections, rail, PLATEAU zoning, licence statistics.</dd></div>
         <div><dt>Limits</dt><dd>Approximate rail timetable, no Meitetsu buses, licence counts estimated. Not official.</dd></div>
-        <div><dt>Downloads</dt><dd><a href="../download/access_by_district.csv">by district</a>, <a href="../download/mobile_plan_rural.csv">the plan</a>, <a href="../download/licence_estimate.csv">licence estimate</a>, <a href="../download/bus_sunday.csv">Sunday buses</a> (CSV)</dd></div>
+        <div><dt>Downloads</dt><dd><a href="../download/access_by_district.csv">by district</a>, <a href="../download/mobile_plan_rural.csv">the plan</a>, <a href="../download/years.csv">by year</a>, <a href="../download/closure_by_station.csv">station closures</a>, <a href="../download/stops_curve.csv">stops</a>, <a href="../download/licence_estimate.csv">licence estimate</a>, <a href="../download/bus_sunday.csv">Sunday buses</a> (CSV)</dd></div>
       </dl>
     </div>
   </section>
@@ -219,7 +236,7 @@
   <div class="container grid">
     <div class="about">
       <a class="wordmark" href="./">Votes Within Reach</a>
-      <p>Older residents without a car, and the minutes to the polls. Urban Data Challenge 2026, entry 305.</p>
+      <p>Older residents without a car, and the minutes to the polls. An Urban Data Challenge 2026 entry.</p>
     </div>
     <nav aria-labelledby="f-map"><h2 id="f-map">Map</h2><ul>
       <li><a href="../map.html?lang=en&amp;view=day">Election day</a></li><li><a href="../map.html?lang=en&amp;view=early">Early voting</a></li><li><a href="../map.html?lang=en&amp;view=after">With mobile stops</a></li></ul></nav>

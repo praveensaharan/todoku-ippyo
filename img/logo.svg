@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="とどく一票">
+  <rect width="64" height="64" fill="#121722"/>
+  <!-- a ballot on its way into the box -->
+  <g transform="rotate(-8 32 22)">
+    <rect x="21" y="7" width="22" height="26" fill="#fbfcfe"/>
+    <path d="M26 20 L30.5 25 L38 14" stroke="#2f55e4" stroke-width="4" fill="none" stroke-linecap="square"/>
+  </g>
+  <rect x="8" y="30" width="48" height="26" fill="#f2b632"/>
+  <rect x="18" y="30" width="28" height="4" fill="#121722"/>
+  <rect x="8" y="52" width="48" height="4" fill="#121722" opacity="0.25"/>
+</svg>
