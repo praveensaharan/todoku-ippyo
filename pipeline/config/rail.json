@@ -1,0 +1,12 @@
+{
+  "_note": "No open timetable exists for these lines, so trains are generated from approximate daytime headways (minutes) and an average speed including stops. Check against the operators' timetables before relying on a single trip.",
+  "speed_kmh": 38,
+  "dwell_s": 30,
+  "lines": [
+    {"operator": "名古屋鉄道", "line": "三河線", "headway": {"weekday": 15, "saturday": 15, "sunday": 15}},
+    {"operator": "名古屋鉄道", "line": "豊田線", "headway": {"weekday": 15, "saturday": 20, "sunday": 20}},
+    {"operator": "愛知環状鉄道", "line": "愛知環状鉄道線", "headway": {"weekday": 20, "saturday": 30, "sunday": 30}}
+  ],
+  "service_start_min": 360,
+  "service_end_min": 1380
+}
